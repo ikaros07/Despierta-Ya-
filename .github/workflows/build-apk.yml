@@ -1,0 +1,48 @@
+name: Compilar APK
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el codigo
+        uses: actions/checkout@v4
+
+      - name: Preparar Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'zulu'
+          java-version: '17'
+
+      - name: Preparar Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+
+      - name: Respaldar manifest con permisos
+        run: cp android/app/src/main/AndroidManifest.xml /tmp/AndroidManifest.xml
+
+      - name: Regenerar plataforma Android
+        run: |
+          rm -rf android/gradle android/gradlew android/gradlew.bat
+          rm -f android/settings.gradle android/build.gradle android/app/build.gradle android/gradle.properties
+          flutter create --platforms=android --project-name paraya .
+
+      - name: Restaurar manifest con permisos
+        run: cp /tmp/AndroidManifest.xml android/app/src/main/AndroidManifest.xml
+
+      - name: Instalar dependencias
+        run: flutter pub get
+
+      - name: Compilar APK (release)
+        run: flutter build apk --release
+
+      - name: Subir el APK como artefacto
+        uses: actions/upload-artifact@v4
+        with:
+          name: paraya-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
