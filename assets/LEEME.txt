@@ -1,0 +1,3 @@
+Coloca aqui un archivo llamado alarma.mp3 para el sonido de la alarma.
+Si no lo pones, la app igual avisa con la notificacion y la vibracion.
+Podes usar cualquier mp3 corto (2-5 segundos) que se repetira en bucle.

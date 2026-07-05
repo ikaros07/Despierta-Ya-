@@ -1,0 +1,29 @@
+name: paraya
+description: Alarma de parada para el transporte urbano de Cordoba, sobre datos abiertos (GTFS) y OpenStreetMap.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+  flutter: '>=3.10.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_map: ^6.1.0          # Mapa basado en OpenStreetMap (tiles libres)
+  latlong2: ^0.9.0             # Tipos LatLng para el mapa
+  geolocator: ^11.0.0          # GPS / ubicacion en tiempo real
+  flutter_local_notifications: ^17.0.0  # Notificacion de la alarma
+  audioplayers: ^6.0.0         # Sonido de la alarma
+  http: ^1.2.0                 # Descarga opcional del GTFS
+  archive: ^3.4.10             # Descompresion del ZIP GTFS
+  shared_preferences: ^2.2.2   # Guardar preferencias (radio, sonido)
+  csv: ^6.0.0                  # Parseo de stops.txt del GTFS
+
+dev_dependencies:
+  flutter_lints: ^3.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/
